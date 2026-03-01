@@ -1,14 +1,15 @@
 package com.emergencias.main;
+
 import com.emergencias.controller.EmergencyManager;
+
 public class Main {
+
+    private static final int UMBRAL_ACTIVACION = 50;
+
     public static void main(String[] args) {
-        // Umbral de activación: por ejemplo, 50
-        int umbralActivacion = 50;
 
-        // Creamos el gestor de emergencias
-        EmergencyManager manager = new EmergencyManager(umbralActivacion);
+        EmergencyManager manager = new EmergencyManager(UMBRAL_ACTIVACION);
 
-        // Iniciamos el sistema (detecta y envía alertas)
         manager.startSystem();
     }
 }

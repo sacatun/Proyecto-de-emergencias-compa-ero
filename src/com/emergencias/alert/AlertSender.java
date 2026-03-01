@@ -14,7 +14,7 @@ public class AlertSender {
         System.out.println("Enviando alerta a 112...");
         System.out.println("Impacto: " + event.getFuerzaImpacto());
         System.out.println("Personas: " + event.getNumOcupantes());
-        System.out.println("Movimiento: no hay movimiento");
+        System.out.println("Movimiento: " + (event.isHayMovimiento() ? "hay movimiento" : "no hay movimiento"));
         System.out.println("Ubicación: " + event.getUbicacion());
 
         try (FileWriter writer = new FileWriter("alertas.txt", true)) {
