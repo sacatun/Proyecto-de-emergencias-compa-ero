@@ -17,7 +17,7 @@ public class EmergencyEvent {
         this.infoUsuario = infoUsuario;
         this.fuerzaImpacto = fuerzaImpacto;
         this.numOcupantes = numOcupantes;
-        this.hayMovimiento = true;
+        this.hayMovimiento = false; // valor por defecto si no se indica (con este constructor no se pregunta)
     }
     // Nuevo constructor para detector
     public EmergencyEvent(int fuerzaImpacto, int numOcupantes, boolean hayMovimiento, String ubicacion) {
@@ -48,12 +48,17 @@ public class EmergencyEvent {
         return numOcupantes;
     }
 
+    public boolean isHayMovimiento() {
+        return hayMovimiento;
+    }
+
     @Override
     public String toString() {
         return "Emergencia: " + tipoEmergencia +
                 " | Ubicación: " + ubicacion +
                 " | Fuerza impacto: " + fuerzaImpacto +
                 " | Ocupantes: " + numOcupantes +
+                " | Movimiento: " + (hayMovimiento ? "sí" : "no") +
                 (infoUsuario != null ? " | Info: " + infoUsuario : "");
     }
 }

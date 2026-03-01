@@ -41,7 +41,7 @@ public class detector {
         }
 
         // Creamos y devolvemos un evento de emergencia
-        return new EmergencyEvent("Accidente", ubicacion, null, impacto, personas);
+        return new EmergencyEvent(impacto, personas, movimiento, ubicacion);
     }
 
     // Método adicional para pruebas unitarias sin usar consola
